@@ -240,7 +240,7 @@ export const Footer: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                {/* <div className="flex items-center gap-2.5">
                   <Mail size={16} className="text-[#ffc46b] shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${FOOTER_CONTACT.email}`}
@@ -248,7 +248,7 @@ export const Footer: React.FC = () => {
                   >
                     {FOOTER_CONTACT.email}
                   </a>
-                </div>
+                </div> */}
 
                 <div className="flex items-start gap-2.5 pt-1">
                   <MapPin size={16} className="text-[#ffc46b] shrink-0 mt-1" aria-hidden="true" />
