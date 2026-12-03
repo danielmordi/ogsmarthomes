@@ -222,7 +222,8 @@ export async function prerenderAllRoutes() {
       description: homeDescription,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Lekki Phase 1, Lagos',
+        streetAddress: 'Plot 81B Okota link road, opposite Cage Lagos',
+        addressLocality: 'Amuwo Odofin, Lagos',
         addressCountry: 'NG',
       },
       areaServed: [
@@ -239,9 +240,8 @@ export async function prerenderAllRoutes() {
         },
       ],
       sameAs: [
-        'https://instagram.com/ogsmarthomes',
-        'https://facebook.com/ogsmarthomes',
-        'https://linkedin.com/company/ogsmarthomes',
+        'https://instagram.com/ogsmarthomes.ng',
+        'https://www.tiktok.com/@ogsmarthomes.ng',
       ],
     },
     {

@@ -8,7 +8,7 @@ export interface FooterLinkItem {
 }
 
 export interface SocialLinkItem {
-  platform: 'instagram' | 'facebook' | 'x' | 'linkedin' | 'whatsapp';
+  platform: 'instagram' | 'tiktok' | 'facebook' | 'x' | 'linkedin' | 'whatsapp';
   label: string;
   url: string;
   isPlaceholder?: boolean;
@@ -70,19 +70,13 @@ export const FOOTER_BRAND = {
     {
       platform: 'instagram' as const,
       label: 'Follow OG Smarthomes on Instagram',
-      url: 'https://instagram.com/ogsmarthomes',
+      url: 'https://instagram.com/ogsmarthomes.ng',
       isPlaceholder: false,
     },
     {
-      platform: 'facebook' as const,
-      label: 'Follow OG Smarthomes on Facebook',
-      url: 'https://facebook.com/ogsmarthomes',
-      isPlaceholder: false,
-    },
-    {
-      platform: 'linkedin' as const,
-      label: 'Connect with OG Smarthomes on LinkedIn',
-      url: 'https://linkedin.com/company/ogsmarthomes',
+      platform: 'tiktok' as const,
+      label: 'Follow OG Smarthomes on TikTok',
+      url: 'https://www.tiktok.com/@ogsmarthomes.ng',
       isPlaceholder: false,
     },
     {
@@ -118,9 +112,9 @@ export const FOOTER_CONTACT: FooterContactData = {
   phoneTel: '+2348000000000',
   whatsappDisplay: CONTACT_PLACEHOLDERS.whatsappDisplay !== '[WhatsApp number]' ? CONTACT_PLACEHOLDERS.whatsappDisplay : '+234 (WhatsApp)',
   whatsappUrl: FOOTER_WHATSAPP_HREF,
-  email: CONTACT_PLACEHOLDERS.email !== '[Email]' ? CONTACT_PLACEHOLDERS.email : 'contact@ogsmarthomes.com',
-  addressLine1: 'Lekki Phase 1',
-  addressLine2: 'Lagos, Nigeria',
+  email: CONTACT_PLACEHOLDERS.email !== '[Email]' ? CONTACT_PLACEHOLDERS.email : 'Info.oghomestechnology@gmail.com',
+  addressLine1: 'Plot 81B Okota link road',
+  addressLine2: 'Opposite Cage Lagos, Amuwo Odofin',
   serviceAreas: 'Serving Lagos, Abuja & Port Harcourt',
   workingHours: 'Mon – Sat: 8:00 AM – 6:00 PM',
 };

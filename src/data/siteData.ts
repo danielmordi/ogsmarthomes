@@ -893,7 +893,7 @@ export const CONTACT_PLACEHOLDERS = {
   phone: '+2347034610919',
   whatsappDisplay: '+234 703 461 0919',
   whatsappDigits: '2347034610919',
-  email: 'contact@ogsmarthomes.com',
-  address: 'Lekki Phase 1, Lagos, Nigeria',
+  email: 'Info.oghomestechnology@gmail.com',
+  address: 'Plot 81B Okota link road, opposite Cage Lagos, Amuwo Odofin.',
   hours: 'Mon – Sat: 8:00 AM – 6:00 PM',
 };
