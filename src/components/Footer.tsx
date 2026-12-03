@@ -6,6 +6,7 @@ import {
   FacebookIcon,
   InstagramIcon,
   LinkedInIcon,
+  TikTokIcon,
   WhatsAppIcon,
   XTwitterIcon,
 } from './Icons';
@@ -33,6 +34,8 @@ export const Footer: React.FC = () => {
     switch (platform) {
       case 'instagram':
         return <InstagramIcon size={18} />;
+      case 'tiktok':
+        return <TikTokIcon size={18} />;
       case 'facebook':
         return <FacebookIcon size={18} />;
       case 'x':
@@ -244,7 +247,7 @@ export const Footer: React.FC = () => {
                   <Mail size={16} className="text-[#ffc46b] shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${FOOTER_CONTACT.email}`}
-                    className="text-white hover:text-[#ffc46b] no-underline transition-colors duration-150"
+                    className="text-white hover:text-[#ffc46b] no-underline transition-colors duration-150 break-all"
                   >
                     {FOOTER_CONTACT.email}
                   </a>

@@ -213,7 +213,7 @@ export const RefundAndWarrantyPolicy: React.FC = () => {
           <li>A concise description of the observed defect, accompanied by photos or short video showing the issue.</li>
         </ul>
         <p className="mt-3">
-          Submit your claim by emailing <a href="mailto:privacy@ogsmarthomes.com" className="text-[#0a1220] font-semibold underline">privacy@ogsmarthomes.com</a> or
+          Submit your claim by emailing <a href="mailto:Info.oghomestechnology@gmail.com" className="text-[#0a1220] font-semibold underline">Info.oghomestechnology@gmail.com</a> or
           messaging our official WhatsApp support channel. Our team will acknowledge receipt within twenty-four (24) business hours.
         </p>
       </section>
@@ -243,7 +243,7 @@ export const RefundAndWarrantyPolicy: React.FC = () => {
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 my-4 space-y-1 text-[14.5px]">
           <p className="font-semibold text-[#0f1a2b] m-0">OG Smarhome &amp; Technology</p>
           <p className="text-gray-600 m-0">After-Sales &amp; Warranty Department</p>
-          <p className="text-gray-600 m-0">Email: <a href="mailto:privacy@ogsmarthomes.com" className="text-[#0a1220] font-medium hover:underline">privacy@ogsmarthomes.com</a></p>
+          <p className="text-gray-600 m-0">Email: <a href="mailto:Info.oghomestechnology@gmail.com" className="text-[#0a1220] font-medium hover:underline">Info.oghomestechnology@gmail.com</a></p>
           <p className="text-gray-600 m-0">WhatsApp Support: Accessible via website button</p>
           <p className="text-gray-600 m-0">Coverage Area: Lagos, Abuja, Port Harcourt, and nationwide across Nigeria</p>
         </div>

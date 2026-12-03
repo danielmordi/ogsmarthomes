@@ -439,7 +439,14 @@ export const SurveyAndFooter: React.FC<SurveyAndFooterProps> = ({
                     <dt className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#9ccbff]">
                       Email
                     </dt>
-                    <dd className="m-0 text-white">{CONTACT_PLACEHOLDERS.email}</dd>
+                    <dd className="m-0 text-white">
+                      <a
+                        href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                        className="text-white hover:text-[#ffc46b] no-underline transition-colors break-all"
+                      >
+                        {CONTACT_PLACEHOLDERS.email}
+                      </a>
+                    </dd>
                   </div>
                   <div className="flex flex-col gap-0.5">
                     <dt className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#9ccbff]">

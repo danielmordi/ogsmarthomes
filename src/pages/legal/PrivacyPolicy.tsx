@@ -278,8 +278,8 @@ export const PrivacyPolicy: React.FC = () => {
         </ul>
         <p className="mt-4">
           To exercise any of these rights, please email our Data Privacy Officer at{' '}
-          <a href="mailto:privacy@ogsmarthomes.com" className="text-[#ffc46b] font-semibold hover:underline">
-            privacy@ogsmarthomes.com
+          <a href="mailto:Info.oghomestechnology@gmail.com" className="text-[#ffc46b] font-semibold hover:underline">
+            Info.oghomestechnology@gmail.com
           </a>. We verify applicant identity and respond within thirty (30) days as prescribed by law.
         </p>
       </section>
@@ -331,7 +331,7 @@ export const PrivacyPolicy: React.FC = () => {
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 my-4 space-y-1 text-[14.5px]">
           <p className="font-semibold text-[#0f1a2b] m-0">OG Smarhome &amp; Technology</p>
           <p className="text-gray-600 m-0">Attention: Data Protection &amp; Privacy Officer</p>
-          <p className="text-gray-600 m-0">Email: <a href="mailto:privacy@ogsmarthomes.com" className="text-[#0a1220] font-medium hover:underline">privacy@ogsmarthomes.com</a></p>
+          <p className="text-gray-600 m-0">Email: <a href="mailto:Info.oghomestechnology@gmail.com" className="text-[#0a1220] font-medium hover:underline">Info.oghomestechnology@gmail.com</a></p>
           <p className="text-gray-600 m-0">Website: <a href="https://ogsmarthomes.com" className="text-[#0a1220] font-medium hover:underline">https://ogsmarthomes.com</a></p>
           <p className="text-gray-600 m-0">Jurisdiction: Federal Republic of Nigeria</p>
         </div>

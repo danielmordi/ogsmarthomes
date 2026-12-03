@@ -492,12 +492,12 @@ export const Sections: React.FC<SectionsProps> = ({
       {/* =======================================================
           6.8b SHOWCASE — INSTALLATION GALLERY WITH CATEGORY FILTERS (on paper)
           ======================================================= */}
-      <ShowcaseSection onRequestSetup={scrollToSurveyWith} />
+      {/* <ShowcaseSection onRequestSetup={scrollToSurveyWith} /> */}
 
       {/* =======================================================
           6.9 CENTERED CTA (on navy)
           ======================================================= */}
-      <CtaSection id="testimonials" />
+      {/* <CtaSection id="testimonials" /> */}
 
       {/* =======================================================
           6.11 FAQ (on paper)
