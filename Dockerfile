@@ -13,7 +13,7 @@ RUN npm ci --frozen-lockfile
 COPY . .
 
 # Vite inlines VITE_* variables at BUILD time, so they must be
-# available here. Pass them as build args (Coolify: tick "Build Variable").
+# available here. Pass them as build args (Dokploy: Environment > Build-time Variables).
 ARG VITE_WEB3FORMS_ACCESS_KEY
 ARG VITE_WHATSAPP_NUMBER
 ARG VITE_RESPONSE_TIME
@@ -39,7 +39,7 @@ COPY nginx.conf /etc/nginx/conf.d/app.conf
 # Copy built static assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Coolify's proxy routes traffic to port 80 internally
+# Dokploy's Traefik proxy routes traffic to port 80 internally
 EXPOSE 80
 
 # Health check - nginx should respond within 10s
