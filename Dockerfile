@@ -12,6 +12,16 @@ RUN npm ci --frozen-lockfile
 # Copy the rest of the source
 COPY . .
 
+# Vite inlines VITE_* variables at BUILD time, so they must be
+# available here. Pass them as build args (Dokploy: Environment > Build-time Variables).
+ARG VITE_WEB3FORMS_ACCESS_KEY
+ARG VITE_WHATSAPP_NUMBER
+ARG VITE_RESPONSE_TIME
+
+ENV VITE_WEB3FORMS_ACCESS_KEY=$VITE_WEB3FORMS_ACCESS_KEY \
+    VITE_WHATSAPP_NUMBER=$VITE_WHATSAPP_NUMBER \
+    VITE_RESPONSE_TIME=$VITE_RESPONSE_TIME
+
 # Build the production bundle (outputs to /app/dist)
 RUN npm run build
 
