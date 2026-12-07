@@ -154,8 +154,8 @@ const PackageCard: React.FC<{
         aria-labelledby={titleId}
         aria-describedby={priceLabelId}
         className={`pricing-card ${pkg.popular
-            ? 'pricing-card-popular p-5 min-[820px]:p-7'
-            : 'p-5 min-[820px]:p-7'
+          ? 'pricing-card-popular p-5 min-[820px]:p-7'
+          : 'p-5 min-[820px]:p-7'
           }`}
       >
         {/* Top hardware kit visual */}
@@ -175,8 +175,8 @@ const PackageCard: React.FC<{
               />
               <span
                 className={`absolute top-3 right-3 px-3 py-1 rounded-full text-[12px] font-bold leading-snug whitespace-nowrap shadow-sm ${pkg.popular
-                    ? 'bg-[#ffc46b] text-[#0a1220]'
-                    : 'bg-[#0a1220]/85 text-[#ffc46b] border border-[#ffc46b]/35 backdrop-blur-sm'
+                  ? 'bg-[#ffc46b] text-[#0a1220]'
+                  : 'bg-[#0a1220]/85 text-[#ffc46b] border border-[#ffc46b]/35 backdrop-blur-sm'
                   }`}
               >
                 {pkg.tag}
@@ -205,8 +205,9 @@ const PackageCard: React.FC<{
                 {pkg.priceValue}
               </span>
             </div>
-            <p className="text-[14px] text-[#b9c4d6] mt-1.5 mb-0 leading-snug sr-only">
-              Includes hardware only &amp; professional installation is billed separately.
+            <p className="text-[14px] text-[#b9c4d6] mt-1.5 mb-0 leading-snug">
+              Kindly be advised that installation fees are not included in these packages listed above. 
+              These packages listed above are exclusively offered for Lagos and Abuja. These packages listed above are solely applicable to buildings with residents currently occupying them.
             </p>
           </div>
         </div>
