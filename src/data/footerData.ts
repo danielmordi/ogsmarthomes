@@ -115,7 +115,7 @@ export const FOOTER_CONTACT: FooterContactData = {
   email: CONTACT_PLACEHOLDERS.email !== '[Email]' ? CONTACT_PLACEHOLDERS.email : 'Info.oghomestechnology@gmail.com',
   addressLine1: 'Plot 81B Okota link road',
   addressLine2: 'Opposite Cage Lagos, Amuwo Odofin',
-  serviceAreas: '',
+  serviceAreas: 'Serving Lagos, Abuja & Port Harcourt',
   workingHours: 'Mon – Sat: 9:00 AM – 7:30 PM',
 };
 
