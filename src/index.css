@@ -297,8 +297,7 @@ footer :focus-visible,
   background-color: var(--navy);
 }
 
-.hero-img-base,
-.hero-img-with {
+.hero-img-base {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -310,41 +309,17 @@ footer :focus-visible,
 }
 
 @media (min-width: 820px) {
-  .hero-img-base,
-  .hero-img-with {
+  .hero-img-base {
     object-position: 50% 42%;
   }
 }
 
-.hero-with-mask {
+.hero-overlay {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000000 calc(var(--sweep) - 7%),
-    transparent calc(var(--sweep) + 7%)
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000000 calc(var(--sweep) - 7%),
-    transparent calc(var(--sweep) + 7%)
-  );
-  will-change: mask-image, -webkit-mask-image;
-}
-
-.hero-scan-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--sweep);
-  width: 3px;
-  transform: translateX(-50%);
-  background-color: var(--accent);
-  box-shadow: 0 0 18px 3px var(--accent-soft), 0 0 6px 1px var(--accent);
-  opacity: var(--scan-opacity);
+  background-color: rgba(10, 18, 32, 0.45);
   pointer-events: none;
   z-index: 4;
-  will-change: left, opacity;
 }
 
 .hero-scrim {
@@ -369,11 +344,12 @@ footer :focus-visible,
   letter-spacing: -0.025em;
   color: var(--white);
   margin: 0;
+  text-align: center;
   text-shadow: 0 2px 18px rgba(10, 18, 32, 0.45);
 }
 
 .hero-headline-smarter {
-  color: var(--accent2);
+  color: var(--amber);
 }
 
 @media (min-width: 820px) {

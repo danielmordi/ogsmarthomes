@@ -205,7 +205,7 @@ const PackageCard: React.FC<{
                 {pkg.priceValue}
               </span>
             </div>
-            <p className="text-[14px] text-[#b9c4d6] mt-1.5 mb-0 leading-snug">
+            <p className="text-[14px] text-[#b9c4d6] mt-1.5 mb-0 leading-snug sr-only">
               Includes hardware only &amp; professional installation is billed separately.
             </p>
           </div>

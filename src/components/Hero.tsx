@@ -14,6 +14,8 @@ const TOUR_INITIAL_DELAY = 700;
 const TOUR_INTERVAL = 3600;
 const TOUR_PAUSE_DURATION = 6000;
 const NOTIF_STAY_DURATION = 2600;
+/** Device markers overlaid on the hero photo are hidden (image is now a catalogue, not the entrance scene). */
+const SHOW_DEVICE_MARKERS = false;
 
 function clamp(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
@@ -119,9 +121,6 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
   isDesktopRef.current = isDesktop;
   const heroSizeRef = useRef(heroSize);
   heroSizeRef.current = heroSize;
-
-  // Touch swipe tracking for mobile docked device card
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   // Track viewport size & reduced motion
   useEffect(() => {
@@ -467,28 +466,6 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
     };
   }, [reducedMotion, selectDevice, startSweep, writeHeroVars]);
 
-  // Swipe handlers for mobile docked device card
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const touch = e.touches[0];
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartRef.current) return;
-    const touch = e.changedTouches[0];
-    const dx = touch.clientX - touchStartRef.current.x;
-    const dy = touch.clientY - touchStartRef.current.y;
-    touchStartRef.current = null;
-
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) {
-        selectDevice(activeDeviceIdx + 1, 'next', true);
-      } else {
-        selectDevice(activeDeviceIdx - 1, 'prev', true);
-      }
-    }
-  };
-
   const activeDevice = HERO_DEVICES[activeDeviceIdx];
   const activePoint = screenPoints[activeDeviceIdx] || { x: 50, y: 50 };
 
@@ -533,226 +510,30 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
       aria-label="Without and With Smart Features showcase"
       className="hero-root surface-navy"
     >
-      {/* Layer 1 & 2: Matched Without & With photographs */}
+      {/* Layer 1: Single full-bleed hero photograph */}
       <div className="hero-media-layer">
-        <picture>
-          <source media="(min-width: 820px)" srcSet={HERO_IMAGES.wideWithout} />
-          <img
-            src={HERO_IMAGES.tallWithout}
-            alt={HERO_IMAGES.withoutAlt}
-            className="hero-img-base"
-            fetchPriority="high"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-        </picture>
-
-        <div className="hero-with-mask" aria-hidden="true">
-          <picture>
-            <source media="(min-width: 820px)" srcSet={HERO_IMAGES.wideWith} />
-            <img
-              src={HERO_IMAGES.tallWith}
-              alt=""
-              className="hero-img-with"
-              fetchPriority="high"
-              decoding="async"
-              referrerPolicy="no-referrer"
-            />
-          </picture>
-        </div>
+        <img
+          src={HERO_IMAGES.heroMain}
+          alt="Smart door lock catalogue — biometric, Face ID and keypad smart locks from OG Smarthomes."
+          className="hero-img-base"
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
+        />
       </div>
 
-      {/* Vertical 3px glowing sweep line */}
-      <div className="hero-scan-line" aria-hidden="true" />
+      {/* Layer 2: Uniform readability overlay so headline and dock text stay legible over the bright photo */}
+      <div className="hero-overlay" aria-hidden="true" />
 
       {/* Layer 3: Measured navy scrim */}
       <div className="hero-scrim" aria-hidden="true" />
 
       {/* Layer 4: Device markers locked in percent to real hardware centers */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        {HERO_DEVICES.map((device, idx) => {
-          const pt = screenPoints[idx];
-          const isActive = cardVisible && activeDeviceIdx === idx;
-          // Offset badge corner for doorbell (#4) vs switch (#3) on tall phones so numbers never collide
-          const badgeCornerClass =
-            device.id === 'doorbell'
-              ? '-top-2 -left-2'
-              : device.id === 'switch'
-                ? '-top-2 -right-2'
-                : '-top-2 -right-2';
-          const desktopLabelOnLeft = device.id === 'lock' || device.id === 'light';
-
-          return (
-            <button
-              key={device.id}
-              ref={(el) => {
-                markerRefs.current[idx] = el;
-              }}
-              type="button"
-              aria-label={device.name}
-              aria-pressed={isActive}
-              onClick={() =>
-                selectDevice(idx, idx >= activeDeviceIdx ? 'next' : 'prev', true)
-              }
-              onMouseEnter={() => {
-                if (isDesktop) {
-                  selectDevice(idx, idx >= activeDeviceIdx ? 'next' : 'prev', true);
-                }
-              }}
-              onFocus={() => {
-                selectDevice(idx, idx >= activeDeviceIdx ? 'next' : 'prev', true);
-              }}
-              className={`device-marker-btn pointer-events-auto ${isActive ? 'is-active' : ''}`}
-              style={{
-                left: `${pt.x}%`,
-                top: `${pt.y}%`,
-              }}
-            >
-              <span className="marker-brackets" aria-hidden="true">
-                <span className="marker-corner marker-corner-tl" />
-                <span className="marker-corner marker-corner-tr" />
-                <span className="marker-corner marker-corner-bl" />
-                <span className="marker-corner marker-corner-br" />
-
-                {/* Pulsing ring (With mode only, disabled under reduced motion) */}
-                <span className="marker-pulse-wrap">
-                  <span className="marker-pulse-ring" />
-                </span>
-
-                {/* Glowing dot (With mode) */}
-                <span className="marker-center-dot" />
-
-                {/* Coral cross (Without mode) */}
-                <svg
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  className="marker-center-cross"
-                >
-                  <path
-                    d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                {/* Mobile numbered badge 1–5 */}
-                <span
-                  className={`only-mobile absolute ${badgeCornerClass} w-5 h-5 rounded-full items-center justify-center text-[11px] font-bold leading-none`}
-                  style={{
-                    backgroundColor: '#0a1220',
-                    color: 'var(--accent)',
-                    border: '1px solid var(--accent)',
-                  }}
-                >
-                  {device.index}
-                </span>
-
-                {/* Desktop concise device label beside marker */}
-                <span
-                  className={`only-desktop items-center whitespace-nowrap absolute top-1/2 -translate-y-1/2 text-[12px] font-semibold tracking-tight px-2 py-0.5 rounded-md ${desktopLabelOnLeft ? 'right-[calc(100%+10px)]' : 'left-[calc(100%+10px)]'
-                    }`}
-                  style={{
-                    backgroundColor: 'rgba(10, 18, 32, 0.72)',
-                    color: isActive ? 'var(--accent)' : '#ffffff',
-                    border: '1px solid rgba(255, 255, 255, 0.16)',
-                  }}
-                >
-                  {device.shortLabel}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-
-        {/* Desktop SVG leader line connecting active marker to floating card */}
-        {isDesktop && cardVisible && (
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-15"
-            aria-hidden="true"
-          >
-            <line
-              x1={desktopCardLayout.markerEdgeX}
-              y1={desktopCardLayout.markerEdgeY}
-              x2={desktopCardLayout.anchorX}
-              y2={desktopCardLayout.anchorY}
-              stroke="var(--accent)"
-              strokeWidth="1.5"
-              strokeOpacity="0.82"
-            />
-            <circle
-              cx={desktopCardLayout.anchorX}
-              cy={desktopCardLayout.anchorY}
-              r="3"
-              fill="var(--accent)"
-            />
-          </svg>
-        )}
-
-        {/* Desktop floating device card beside active marker */}
-        {isDesktop && cardVisible && (
-          <div
-            className="hero-glass rounded-[20px] p-4 pointer-events-auto absolute z-20"
-            style={{
-              left: `${desktopCardLayout.cardLeft}px`,
-              top: `${desktopCardLayout.cardTop}px`,
-              width: `${desktopCardLayout.cardW}px`,
-            }}
-          >
-            <div
-              key={slideKey}
-              className={
-                slideDir === 'next' ? 'device-card-slide-next' : 'device-card-slide-prev'
-              }
-            >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[12px] font-semibold text-white/75 tabular-nums">
-                  {activeDevice.index} of {HERO_DEVICES.length}
-                </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    aria-label="Previous device"
-                    onClick={() => selectDevice(activeDeviceIdx - 1, 'prev', true)}
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
-                  >
-                    <ChevronLeftIcon size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next device"
-                    onClick={() => selectDevice(activeDeviceIdx + 1, 'next', true)}
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
-                  >
-                    <ChevronRightIcon size={15} />
-                  </button>
-                </div>
-              </div>
-
-              <div
-                className="text-[17px] font-semibold leading-snug mb-1.5"
-                style={{ color: 'var(--accent)' }}
-              >
-                {activeDevice.name}
-              </div>
-
-              {/* Two status lines stacked in the exact same spot, crossfading with --k */}
-              <div className="grid text-[14px] leading-snug min-h-[40px]">
-                <p className="col-start-1 row-start-1 m-0 device-status-without">
-                  {activeDevice.withoutText}
-                </p>
-                <p className="col-start-1 row-start-1 m-0 device-status-with">
-                  {activeDevice.withText}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+      
 
       {/* Phone notification banner (With mode only, slides down from top bar area) */}
       <div
-        className="absolute top-[70px] min-[820px]:top-[84px] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[390px] pointer-events-none"
+        className="absolute top-[170px] min-[820px]:top-[184px] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[390px] pointer-events-none"
         aria-live="polite"
         aria-atomic="true"
       >
@@ -790,7 +571,7 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
       </div>
 
       {/* Layer 5: Hero Interface (top headline, open middle for entrance hardware, pinned bottom dock) */}
-      <div className="relative z-20 h-full flex flex-col justify-between pt-[72px] pb-4 px-4 sm:px-6 pointer-events-none">
+      <div className="relative z-20 h-full flex flex-col justify-center pt-[72px] pb-4 px-4 sm:px-6 pointer-events-none">
         {/* Top Headline */}
         <div className="w-full max-w-[1200px] mx-auto pt-1 sm:pt-4 pointer-events-auto">
           <h1 className="hero-headline">
@@ -800,102 +581,13 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
           </h1>
         </div>
 
-        {/* Bottom Dock: Mobile Device Card + Without/With Toggle + Caption + Desktop CTA & Scroll Cue */}
+        {/* Bottom Dock: Without/With Toggle + Caption + Desktop CTA & Scroll Cue */}
         <div className="w-full flex flex-col items-center gap-3 pointer-events-auto">
-          {/* Mobile docked device card (swipeable, prev/next arrows, 5 dots) */}
-          {!isDesktop && (
-            <div
-              className="hero-glass rounded-[20px] w-full max-w-[440px] min-h-[108px] max-h-[128px] px-4 py-3 flex flex-col justify-between"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-              aria-live="polite"
-            >
-              <div
-                key={slideKey}
-                className={
-                  slideDir === 'next' ? 'device-card-slide-next' : 'device-card-slide-prev'
-                }
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-[12px] font-semibold text-white/75 tabular-nums shrink-0">
-                      {activeDevice.index} of {HERO_DEVICES.length}
-                    </span>
-                    <span
-                      className="text-[17px] font-semibold truncate"
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      {activeDevice.name}
-                    </span>
-                  </div>
-
-                  {/* Mobile prev/next arrows with >=44px hit areas via negative margin */}
-                  <div className="flex items-center -mr-2">
-                    <button
-                      type="button"
-                      aria-label="Previous device"
-                      onClick={() => selectDevice(activeDeviceIdx - 1, 'prev', true)}
-                      className="w-11 h-11 -my-2 flex items-center justify-center text-white/85 hover:text-white cursor-pointer rounded-full"
-                    >
-                      <ChevronLeftIcon size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next device"
-                      onClick={() => selectDevice(activeDeviceIdx + 1, 'next', true)}
-                      className="w-11 h-11 -my-2 flex items-center justify-center text-white/85 hover:text-white cursor-pointer rounded-full"
-                    >
-                      <ChevronRightIcon size={18} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Stacked Without / With status lines crossfading with --k */}
-                <div className="grid text-[14px] leading-snug mt-0.5">
-                  <p className="col-start-1 row-start-1 m-0 device-status-without">
-                    {activeDevice.withoutText}
-                  </p>
-                  <p className="col-start-1 row-start-1 m-0 device-status-with">
-                    {activeDevice.withText}
-                  </p>
-                </div>
-              </div>
-
-              {/* 5 position dots */}
-              <div className="flex items-center justify-center gap-2 mt-1.5" role="tablist" aria-label="Smart devices">
-                {HERO_DEVICES.map((dev, i) => (
-                  <button
-                    key={dev.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeDeviceIdx === i}
-                    aria-label={`Show ${dev.name}`}
-                    onClick={() =>
-                      selectDevice(i, i >= activeDeviceIdx ? 'next' : 'prev', true)
-                    }
-                    className="p-1.5 -m-1 cursor-pointer bg-transparent border-0 flex items-center justify-center"
-                  >
-                    <span
-                      className="block rounded-full"
-                      style={{
-                        width: activeDeviceIdx === i ? '18px' : '6px',
-                        height: '6px',
-                        backgroundColor:
-                          activeDeviceIdx === i ? 'var(--accent)' : 'rgba(255,255,255,0.4)',
-                        transition: reducedMotion ? 'none' : 'width 220ms ease-out',
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Without / With Smart Features glass pill toggle */}
           <div
             role="group"
             aria-label="Smart features mode"
-            className="hero-glass hero-toggle-pill relative w-full max-w-[440px] min-[820px]:max-w-[480px] h-[56px] rounded-full p-1 grid grid-cols-2 gap-1"
+            className="hero-glass hero-toggle-pill relative w-full max-w-[440px] min-[820px]:max-w-[480px] h-[56px] rounded-full p-1 grid grid-cols-2 gap-1 hidden"
           >
             {/* Left button: Without Smart Features */}
             <button
@@ -945,7 +637,7 @@ export const Hero: React.FC<HeroProps> = ({ onModeChange }) => {
           </p>
 
           {/* Desktop-only Primary CTA + Scroll Cue */}
-          <div className="only-desktop flex-col items-center gap-3 mt-1">
+          <div className="flex-col items-center gap-3 mt-1">
             <a href="#survey" className="btn-primary">
               Get Your Smart Home Plan
             </a>
