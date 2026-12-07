@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <span
               className="inline-flex items-center justify-center"
-              style={{ color: scrolled ? '#ffc46b' : 'var(--accent)' }}
+              style={{ color: 'var(--amber)' }}
             >
               <BrandHouseMark size={28} />
             </span>

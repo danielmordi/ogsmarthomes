@@ -103,7 +103,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = () => {
                       alt={product.alt}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <div
                       aria-hidden="true"

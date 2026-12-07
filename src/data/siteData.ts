@@ -1,4 +1,5 @@
 export const HERO_IMAGES = {
+  heroMain: '/src/assets/images/smart/smart-lock-catalogue.jpeg',
   tallWithout: '/src/assets/images/hero_tall_without_1795076515819.jpg',
   tallWith: '/src/assets/images/hero_tall_with_1795076697827.jpg',
   wideWithout: '/src/assets/images/hero_wide_without_1795076536302.jpg',
@@ -563,7 +564,7 @@ export const PACKAGES: PackagePlan[] = [
   {
     id: 'smart-living',
     name: 'OG Smart Living',
-    tag: 'Most popular',
+    tag: '',
     pricePrefix: 'Package',
     priceValue: '₦899,999',
     image: '/src/assets/images/package_smart_living.jpg',
@@ -895,5 +896,5 @@ export const CONTACT_PLACEHOLDERS = {
   whatsappDigits: '2347034610919',
   email: 'Info.oghomestechnology@gmail.com',
   address: 'Plot 81B Okota link road, opposite Cage Lagos, Amuwo Odofin.',
-  hours: 'Mon – Sat: 8:00 AM – 6:00 PM',
+  hours: 'Mon – Sat: 9:00 AM – 7:300 PM',
 };
