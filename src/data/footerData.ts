@@ -65,7 +65,7 @@ export const FOOTER_CTA: FooterCTAData = {
 export const FOOTER_BRAND = {
   name: 'OG Smarthomes',
   legalEntity: 'OG Smarhome & Technology',
-  tagline: 'Smart home automation and security, designed and installed with care.',
+  tagline: 'Smart home automation and security, Where everyday living meets convenience.',
   socials: [
     {
       platform: 'instagram' as const,

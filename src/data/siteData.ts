@@ -1,5 +1,5 @@
 export const HERO_IMAGES = {
-  heroMain: '/src/assets/images/smart/smart-lock-catalogue.jpeg',
+  // heroMain: '/src/assets/images/smart/smart-lock-catalogue.jpeg',
   tallWithout: '/src/assets/images/hero_tall_without_1795076515819.jpg',
   tallWith: '/src/assets/images/hero_tall_with_1795076697827.jpg',
   wideWithout: '/src/assets/images/hero_wide_without_1795076536302.jpg',
@@ -400,6 +400,36 @@ export interface ProductItem {
 }
 
 export const PRODUCTS: ProductItem[] = [
+  {
+    id: 'm-127',
+    category: 'Smart Locks',
+    name: 'OG Smarthomes — M-127',
+    shortName: 'M-127',
+    summary: 'Fingerprint, PIN, phone unlock, OTP and smart cards in a sleek lever-handle lock.',
+    image: '/src/assets/images/products/product-img-M-127.jpeg',
+    alt: 'OG Smarthomes M-127 matte-black lever-handle smart lock with backlit keypad and glowing blue fingerprint ring.',
+    highlights: ['Fingerprint', 'Mobile phone Unlock', 'OTP Password'],
+    features: [
+      'Face ID',
+      'Fingerprint',
+      'Motion sensor',
+      '3D Live Camera',
+      'Mobile app Live surveillance',
+      'Mobile App OTP',
+      '2-way Audio',
+      'Alarm system',
+      'Anti-theft security',
+      'Lithium battery (6 months on a single charge)',
+      'Manual Keys',
+      'Remote',
+      'Smart RFID cards',
+      'Emergency charging Ports',
+      'Automatic Lock Mode',
+      'Manual Knob and more'
+    ],
+    surveyChip: 'Smart door locks',
+    price: '₦285,000',
+  },
   {
     id: 'm-125',
     category: 'Smart Locks',

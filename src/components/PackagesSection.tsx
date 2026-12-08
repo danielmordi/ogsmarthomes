@@ -214,7 +214,7 @@ const PackageCard: React.FC<{
 
         {/* Single-column hardware checklist */}
         <ul
-          className="list-none m-0 mt-5 pt-5 border-t border-white/14 p-0 space-y-2.5"
+          className="list-none m-0 mt-5 pt-5 border-t border-white/14 p-0 space-y-2.5 sr-only"
           aria-label={`Included in ${pkg.name}`}
         >
           {pkg.features.map((feat) => {
@@ -401,7 +401,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = () => {
 
         {/* Under the cards: "Included in every package" strip */}
         <div className="mt-8 pt-6 border-t border-white/14">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#b9c4d6] m-0 mb-5">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#b9c4d6] m-0 mb-5 sr-only">
             Included in every package
           </p>
 
@@ -426,7 +426,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = () => {
 
         {/* One muted 14px note + Chat on WhatsApp link */}
         <p className="text-[14px] text-[#b9c4d6] leading-relaxed mt-7 mb-0">
-          Prices depend on your home and the products you choose. Not sure where to start? Request a
+          Custom Automation depends on your Home size and the Products you choose. Not sure where to start? Request a
           custom plan and we will recommend the right package.{' '}
           <a
             href={whatsappHref}

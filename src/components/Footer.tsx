@@ -174,8 +174,8 @@ export const Footer: React.FC = () => {
 
             {/* Social Icons row with 44px min touch target */}
             <div className="pt-2">
-              <span className="sr-only">Social media links</span>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <span className="">Connect with us via</span>
+              <div className="flex flex-wrap items-center gap-2.5 mt-3">
                 {FOOTER_BRAND.socials.map((social) => {
                   const isHashPlaceholder = social.url === '#' || social.isPlaceholder;
                   return (
