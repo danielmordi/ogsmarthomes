@@ -297,7 +297,8 @@ footer :focus-visible,
   background-color: var(--navy);
 }
 
-.hero-img-base {
+.hero-img-base,
+.hero-img-with {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -309,9 +310,41 @@ footer :focus-visible,
 }
 
 @media (min-width: 820px) {
-  .hero-img-base {
+  .hero-img-base,
+  .hero-img-with {
     object-position: 50% 42%;
   }
+}
+
+.hero-with-mask {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000000 calc(var(--sweep) - 7%),
+    transparent calc(var(--sweep) + 7%)
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000000 calc(var(--sweep) - 7%),
+    transparent calc(var(--sweep) + 7%)
+  );
+  will-change: mask-image, -webkit-mask-image;
+}
+
+.hero-scan-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sweep);
+  width: 3px;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  box-shadow: 0 0 18px 3px var(--accent-soft), 0 0 6px 1px var(--accent);
+  opacity: var(--scan-opacity);
+  pointer-events: none;
+  z-index: 4;
+  will-change: left, opacity;
 }
 
 .hero-overlay {

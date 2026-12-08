@@ -71,7 +71,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = () => {
         <div className="site-container">
           <div className="reveal flex flex-col min-[820px]:flex-row min-[820px]:items-end justify-between gap-6">
             <div>
-              <span className="section-label">Featured hardware</span>
+              <span className="section-label">OG Biometric Smart Lock Models</span>
               <h2 className="section-headline">Products that work together.</h2>
               <p className="section-intro">
                 Start with our flagship smart locks below — every product we supply, from locks to
